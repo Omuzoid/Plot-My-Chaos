@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+/* ============================================
+   PLOT-MY-CHAOS — Global Design System
+   ============================================ */
+
+/* --- Theme CSS Variables (defaults to Cyberpunk) --- */
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-tertiary: #1a1a25;
+  --text-primary: #e0e0ff;
+  --text-secondary: #a0a0cc;
+  --text-muted: #606080;
+  --accent: #ff007f;
+  --accent-glow: #00f0ff;
+  --border: rgba(255, 0, 127, 0.2);
+  --glass-bg: rgba(10, 10, 15, 0.8);
+  --glass-border: rgba(0, 240, 255, 0.15);
+
+  /* Spacing & sizing tokens */
+  --sidebar-width: 64px;
+  --sidebar-expanded: 240px;
+  --topbar-height: 56px;
+  --bottom-panel-height: 280px;
+  --right-panel-width: 320px;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- Base Reset & Typography --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Selection Styling --- */
+::selection {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+/* --- Custom Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* --- Glassmorphism Utilities --- */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-subtle {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-strong {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Glow Effects --- */
+.glow-accent {
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 30%, transparent),
+              0 0 40px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 50%, transparent),
+               0 0 30px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* --- Animation Keyframes --- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes grid-dot-pulse {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.3; }
+}
+
+/* --- Utility Animation Classes --- */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 10%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s var(--ease-spring) forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s var(--ease-spring) forwards;
+}
+
+/* --- Grid Dot Pattern (Infinite Canvas BG) --- */
+.grid-dots {
+  background-image: radial-gradient(circle, var(--text-muted) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.2;
+}
+
+/* --- Font Mono Utility --- */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* --- Tooltip --- */
+.tooltip {
+  position: relative;
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s var(--ease-spring);
+}
+
+.tooltip:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* --- Input Base --- */
+input, textarea {
+  font-family: var(--font-sans);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+/* --- Button Base --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-spring);
+  font-family: var(--font-sans);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* --- Root App Container styling & backgrounds --- */
+.app-root-container {
+  background-color: var(--bg-primary);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  transition: background-color 0.4s var(--ease-spring);
+}
+
+/* Blackboard chalk-board green theme with grids and handwritten formulas */
+[data-theme="blackboard"] {
+  background-color: #162416;
+  background-image: 
+    linear-gradient(rgba(240, 230, 200, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 230, 200, 0.04) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' opacity='0.08'%3E%3Cstyle%3Etext%20%7B%20font-family:%20'JetBrains%20Mono',%20monospace;%20font-size:%2016px;%20fill:%20%23f0e6c8;%20%7D%20path%20%7B%20stroke:%20%23f0e6c8;%20stroke-width:%201.5;%20fill:%20none;%20stroke-dasharray:%202%204;%20%7D%3C/style%3E%3Ctext%20x='50'%20y='80'%3Ey%20=%20mx%20+%20b%3C/text%3E%3Ctext%20x='400'%20y='120'%3E%E2%88%AB%20x%C2%B2%20dx%20=%20x%C2%B3/3%20+%20C%3C/text%3E%3Ctext%20x='700'%20y='250'%3Ee%5Bi%CF%80%5D%20+%201%20=%200%3C/text%3E%3Ctext%20x='120'%20y='420'%3E%E2%88%87%C3%97E%20=%20-%E2%88%82B/%E2%88%82t%3C/text%3E%3Ctext%20x='600'%20y='480'%3EA%20=%20%CF%80r%C2%B2%3C/text%3E%3Ctext%20x='80'%20y='700'%3Esin%C2%B2%CE%B8%20+%20cos%C2%B2%CE%B8%20=%201%3C/text%3E%3Ctext%20x='550'%20y='780'%3ELim%20(1+1/n)%E1%B5%97%20=%20e%3C/text%3E%3Ctext%20x='800'%20y='850'%3E%CF%83%C2%B2%20=%20%E2%88%91(x-%CE%BC)%C2%B2/N%3C/text%3E%3Cpath%20d='M50,200%20L200,200%20M50,200%20L50,350%20M50,200%20Q120,280%20180,320'%20/%3E%3Cpath%20d='M800,500%20C850,550%20900,450%20950,520'%20/%3E%3Cpath%20d='M350,600%20A50,50%200%201,0%20450,600%20A50,50%200%201,0%20350,600'%20/%3E%3C/svg%3E");
+  background-size: 50px 50px, 50px 50px, 800px 800px;
+}
+
+/* Cyberpunk blue neon grid with glowing circuit vectors */
+[data-theme="cyberpunk"] {
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' opacity='0.08'%3E%3Cstyle%3Etext%20%7B%20font-family:%20'JetBrains%20Mono',%20monospace;%20font-size:%2016px;%20fill:%20%2300f0ff;%20%7D%20path%20%7B%20stroke:%20%23ff007f;%20stroke-width:%201;%20fill:%20none;%20%7D%3C/style%3E%3Ctext%20x='50'%20y='100'%3E[SYS_LOAD_OK]%3C/text%3E%3Ctext%20x='450'%20y='150'%3E%E2%88%91%20w_i%20x_i%20+%20b%20%E2%89%A5%200%3C/text%3E%3Ctext%20x='750'%20y='300'%3E0x5F3759DF%3C/text%3E%3Cpath%20d='M100,200%20L300,200%20L350,250%20L600,250'%20/%3E%3Cpath%20d='M700,600%20L800,600%20L850,550%20L950,550'%20/%3E%3Ccircle%20cx='350'%20cy='250'%20r='4'%20fill='%23ff007f'%20/%3E%3Ccircle%20cx='850'%20cy='550'%20r='4'%20fill='%23ff007f'%20/%3E%3C/svg%3E");
+  background-size: 40px 40px, 40px 40px, 1000px 1000px;
+}
+
+/* Lined whiteboard/light-blackboard background for paper, apple, and minimal themes */
+[data-theme="paper"], [data-theme="apple"], [data-theme="minimal"] {
+  background-color: var(--bg-primary);
+  background-image: 
+    linear-gradient(rgba(0, 113, 227, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 113, 227, 0.02) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' opacity='0.08'%3E%3Cstyle%3Etext%20%7B%20font-family:%20'JetBrains%20Mono',%20monospace;%20font-size:%2016px;%20fill:%20%2386868b;%20%7D%20path%20%7B%20stroke:%20%2386868b;%20stroke-width:%201.5;%20fill:%20none;%20stroke-dasharray:%202%204;%20%7D%3C/style%3E%3Ctext%20x='50'%20y='80'%3Ey%20=%20mx%20+%20b%3C/text%3E%3Ctext%20x='400'%20y='120'%3E%E2%88%AB%20x%C2%B2%20dx%20=%20x%C2%B3/3%20+%20C%3C/text%3E%3Ctext%20x='700'%20y='250'%3Ee%5Bi%CF%80%5D%20+%201%20=%200%3C/text%3E%3Ctext%20x='120'%20y='420'%3E%E2%88%87%C3%97E%20=%20-%E2%88%82B/%E2%88%82t%3C/text%3E%3Ctext%20x='600'%20y='480'%3EA%20=%20%CF%80r%C2%B2%3C/text%3E%3Ctext%20x='80'%20y='700'%3Esin%C2%B2%CE%B8%20+%20cos%C2%B2%CE%B8%20=%201%3C/text%3E%3Ctext%20x='550'%20y='780'%3ELim%20(1+1/n)%E1%B5%97%20=%20e%3C/text%3E%3Ctext%20x='800'%20y='850'%3E%CF%83%C2%B2%20=%20%E2%88%91(x-%CE%BC)%C2%B2/N%3C/text%3E%3Cpath%20d='M50,200%20L200,200%20M50,200%20L50,350%20M50,200%20Q120,280%20180,320'%20/%3E%3Cpath%20d='M800,500%20C850,550%20900,450%20950,520'%20/%3E%3Cpath%20d='M350,600%20A50,50%200%201,0%20450,600%20A50,50%200%201,0%20350,600'%20/%3E%3C/svg%3E");
+  background-size: 50px 50px, 50px 50px, 800px 800px;
+}
+
+/* Dark Academia parchment/charcoal math style background */
+[data-theme="darkAcademia"] {
+  background-color: #1e1511;
+  background-image: 
+    linear-gradient(rgba(212, 165, 116, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 165, 116, 0.03) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' opacity='0.05'%3E%3Cstyle%3Etext%20%7B%20font-family:%20serif;%20font-style:%20italic;%20font-size:%2016px;%20fill:%20%23d4a574;%20%7D%20path%20%7B%20stroke:%20%23d4a574;%20stroke-width:%201.2;%20fill:%20none;%20%7D%3C/style%3E%3Ctext%20x='100'%20y='100'%3Ea%C2%B2%20+%20b%C2%B2%20=%20c%C2%B2%3C/text%3E%3Ctext%20x='500'%20y='200'%3E%CF%86%20=%20(1+%E2%88%9A5)/2%3C/text%3E%3Cpath%20d='M200,300%20A80,80%200%200,1%20360,300%20L200,300%20Z'%20/%3E%3Ccircle%20cx='500'%20cy='500'%20r='120'%20/%3E%3Cpolygon%20points='500,380%20396,560%20604,560'%20/%3E%3C/svg%3E");
+  background-size: 60px 60px, 60px 60px, 1000px 1000px;
+}
+
+/* Ocean blueprints style grid background */
+[data-theme="ocean"] {
+  background-image: 
+    linear-gradient(rgba(0, 180, 216, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 216, 0.06) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* Neon glow hacker-green console style background */
+[data-theme="neon"] {
+  background-image: 
+    linear-gradient(rgba(57, 255, 20, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 255, 20, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Manga halftone comic screening dot pattern background */
+[data-theme="manga"] {
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(rgba(0, 0, 0, 0.05) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
